@@ -30,7 +30,6 @@
         .name:empty { display: none; }
         .name:empty + .affil { margin-top: 0; }
         .affil { margin-top: 1.2rem; font-size: 1.05rem; color: var(--content-text); }
-        .intro { margin-top: 0.4rem; font-size: 1rem; color: var(--muted-text); }
         .links { margin-top: 1.8rem; display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.95rem; }
         .links a { text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
         .links a:hover { text-decoration-color: var(--accent); }
@@ -96,8 +95,7 @@
 
         <header id="bio">
             <h1 class="name"></h1>
-            <p class="affil" id="affil"></p>
-            <p class="intro" id="intro">독수리타법 컴퓨터 공학도.</p>
+            <p class="affil">AI infinite loop</p>
             <p class="links">
                 <a href="https://github.com/wltjdgns">GitHub</a>
                 <a href="#articles">Posts</a>
@@ -220,11 +218,6 @@
                 return m ? { title: m[1].trim(), period: m[2] } : { title: item, period: '' };
             });
             const interests = bio['관심 분야'] || [];
-            const intro = (bio['소개'] || []).join(' ');
-
-            if (edu.length) document.getElementById('affil').textContent = edu[0].title;
-            if (intro) document.getElementById('intro').textContent = '독수리타법 컴퓨터 공학도. ' + intro;
-
             let html = '';
             if (interests.length) html += `<dt>관심 분야</dt><dd>${esc(interests.join(', '))}</dd>`;
             if (edu.length) html += `<dt>학력</dt><dd>${edu.map(e =>
