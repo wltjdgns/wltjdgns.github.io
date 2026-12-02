@@ -13,43 +13,62 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=IBM+Plex+Sans+KR:wght@200;400;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --c-game: #ff9f43; --c-review: #ff6b6b; --c-note: #4cc9f0; }
+        [data-theme="light"] { --c-game: #c2610c; --c-review: #c92a2a; --c-note: #0b7fa5; }
         body { background-color: var(--bg); color: var(--text); font-family: 'Inter', 'IBM Plex Sans KR', sans-serif; line-height: 1.7; word-break: keep-all; transition: background-color 0.3s, color 0.3s; }
         a { color: inherit; }
-        .container { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+        .container { max-width: 1040px; margin: 0 auto; padding: 0 2rem; }
 
         nav { padding: 1.6rem 0; display: flex; justify-content: space-between; align-items: center; position: relative; }
         .logo { font-weight: 600; font-size: 0.95rem; color: var(--text); text-decoration: none; }
         .nav-right { display: flex; align-items: center; }
-        .nav-links a { color: var(--gray); text-decoration: none; margin-left: 1.6rem; font-size: 0.88rem; transition: color 0.2s; }
+        .nav-links a { color: var(--gray); text-decoration: none; margin-left: 1.5rem; font-size: 0.88rem; transition: color 0.2s; }
         .nav-links a:hover { color: var(--text); }
         .nav-right .theme-toggle { margin-left: 1.4rem; }
         .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 0.2rem 0.4rem; line-height: 1; }
 
         header { padding: clamp(3rem, 12vh, 7rem) 0 clamp(3rem, 8vh, 5rem); border-bottom: 1px solid var(--border); }
-        .name { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-        .name:empty { display: none; }
-        .name:empty + .affil { margin-top: 0; }
-        .affil { margin-top: 1.2rem; font-size: 1.05rem; color: var(--content-text); }
-        .links { margin-top: 1.8rem; display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.95rem; }
+        .tagline { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; }
+        .links { margin-top: 1.6rem; display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.95rem; }
         .links a { text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
-        .links a:hover { text-decoration-color: var(--accent); }
+        .links a:hover { text-decoration-color: var(--text); }
 
-        section { display: grid; grid-template-columns: 150px 1fr; gap: 2rem; padding: 3rem 0; border-bottom: 1px solid var(--border); }
-        .section-title { font-size: 0.88rem; font-weight: 400; color: var(--gray); padding-top: 0.15rem; }
+        section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+        section[hidden] { display: none; }
+        .section-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 1.6rem; }
+        .section-title { font-size: 1.05rem; font-weight: 600; }
+        .section-count { font-size: 0.82rem; color: var(--gray); font-variant-numeric: tabular-nums; }
+        #games .section-title { color: var(--c-game); }
+        #reviews .section-title { color: var(--c-review); }
+        #notes .section-title { color: var(--c-note); }
 
-        .tag-filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; font-size: 0.85rem; }
-        .tag-filter-btn { background: none; border: none; color: var(--gray); cursor: pointer; font: inherit; padding: 0; }
-        .tag-filter-btn:hover { color: var(--text); }
-        .tag-filter-btn.active { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+        .thumb { display: block; width: 100%; object-fit: cover; background: var(--surface); border-radius: 6px; }
+        .thumb-fallback { display: flex; align-items: flex-end; padding: 0.9rem; font-weight: 600; font-size: 1.1rem; line-height: 1.3; border-radius: 6px; }
+
+        .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.6rem; }
+        .game { text-decoration: none; display: block; }
+        .game .thumb, .game .thumb-fallback { aspect-ratio: 16 / 10; border: 1px solid var(--border); transition: border-color 0.2s; }
+        .game .thumb-fallback { background: color-mix(in srgb, var(--c-game) 14%, var(--card-bg)); color: var(--c-game); }
+        .game:hover .thumb, .game:hover .thumb-fallback { border-color: var(--c-game); }
+        .game-name { margin-top: 0.8rem; font-weight: 600; display: flex; gap: 0.6rem; align-items: baseline; }
+        .game-status { font-size: 0.75rem; font-weight: 400; color: var(--gray); }
+        .game-desc { font-size: 0.9rem; color: var(--muted-text); margin-top: 0.2rem; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6rem 1.2rem; }
+        .review { text-decoration: none; display: block; }
+        .review .thumb, .review .thumb-fallback { aspect-ratio: 2 / 3; transition: transform 0.2s; }
+        .review .thumb-fallback { background: color-mix(in srgb, var(--c-review) 14%, var(--card-bg)); color: var(--c-review); }
+        .review:hover .thumb, .review:hover .thumb-fallback { transform: translateY(-3px); }
+        .review-title { margin-top: 0.6rem; font-size: 0.92rem; font-weight: 500; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .stars { font-size: 0.8rem; color: var(--c-review); letter-spacing: 1px; }
 
         .row { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1.5rem; padding: 0.9rem 0; text-decoration: none; color: inherit; border-top: 1px solid var(--border-subtle); }
         .row:first-child { border-top: none; padding-top: 0; }
         .row-title { font-size: 1.02rem; font-weight: 500; line-height: 1.5; }
-        a.row:hover .row-title { color: var(--accent); }
+        a.row:hover .row-title { color: var(--c-note); }
         .row-meta { font-size: 0.82rem; color: var(--gray); white-space: nowrap; font-variant-numeric: tabular-nums; }
         .row-desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted-text); }
         .row-sub { grid-column: 1 / -1; font-size: 0.8rem; color: var(--gray); }
-        .empty-msg { color: var(--gray); font-size: 0.9rem; }
 
         dl { display: grid; grid-template-columns: 90px 1fr; gap: 0.9rem 1.5rem; font-size: 0.95rem; }
         dt { color: var(--gray); font-size: 0.88rem; padding-top: 0.05rem; }
@@ -69,7 +88,8 @@
         }
         @media (max-width: 640px) {
             .container { padding: 0 1.25rem; }
-            section { grid-template-columns: 1fr; gap: 1.2rem; padding: 2.4rem 0; }
+            section { padding: 2.4rem 0; }
+            .review-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1.2rem 0.9rem; }
             .row { grid-template-columns: 1fr; }
             .row-meta { grid-row: 1; }
             dl { grid-template-columns: 1fr; gap: 0.2rem; }
@@ -84,8 +104,9 @@
             <div class="nav-right">
                 <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
                 <div class="nav-links">
-                    <a href="#articles">Posts</a>
-                    <a href="#projects">Projects</a>
+                    <a href="#games">Games</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#notes">Notes</a>
                     <a href="#about">About</a>
                     <a href="/lab/">Lab</a>
                 </div>
@@ -94,30 +115,32 @@
         </nav>
 
         <header id="bio">
-            <h1 class="name"></h1>
-            <p class="affil">AI infinite loop</p>
+            <p class="tagline">AI infinite loop</p>
             <p class="links">
                 <a href="https://github.com/wltjdgns">GitHub</a>
-                <a href="#articles">Posts</a>
-                <a href="/appleapple/">사과게임</a>
+                <a href="#games">Games</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#notes">Notes</a>
             </p>
         </header>
 
-        <section id="articles">
-            <h2 class="section-title">Posts</h2>
-            <div>
-                <div class="tag-filters" id="tag-filters"></div>
-                <div id="articles-list"></div>
-            </div>
+        <section id="games" hidden>
+            <div class="section-head"><h2 class="section-title">Games</h2><span class="section-count"></span></div>
+            <div class="game-grid"></div>
         </section>
 
-        <section id="projects">
-            <h2 class="section-title">Projects</h2>
-            <div id="projects-list"></div>
+        <section id="reviews" hidden>
+            <div class="section-head"><h2 class="section-title">Reviews</h2><span class="section-count"></span></div>
+            <div class="review-grid"></div>
         </section>
 
-        <section id="about">
-            <h2 class="section-title">About</h2>
+        <section id="notes" hidden>
+            <div class="section-head"><h2 class="section-title">Notes</h2><span class="section-count"></span></div>
+            <div class="note-list"></div>
+        </section>
+
+        <section id="about" hidden>
+            <div class="section-head"><h2 class="section-title">About</h2></div>
             <dl id="about-list"></dl>
         </section>
 
@@ -143,9 +166,14 @@
             });
         });
 
-        const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
+        const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
         const formatDate = d => d ? d.slice(0, 7).replace('-', '.') : '';
+        const stars = r => r == null ? '' : '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+
+        // 표지가 없으면 제목 글자를 색 배경 위에 둔다
+        const thumb = (src, label) => src
+            ? `<img class="thumb" src="${esc(src)}" alt="" loading="lazy">`
+            : `<div class="thumb-fallback">${esc(label)}</div>`;
 
         // "[Computer Vision] Epipolar Geometry" → 제목과 분류를 나눠서 표시
         const splitTitle = t => {
@@ -153,66 +181,52 @@
             return m ? { title: m[2], label: m[1] } : { title: t, label: '' };
         };
 
-        // Notion 에 없는 고정 프로젝트 (같은 도메인에서 서비스 중)
-        const STATIC_PROJECTS = [{
-            name: '사과게임',
-            description: '합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.',
-            status: 'Live',
-            stack: ['JavaScript', 'Firebase'],
-            url: '/appleapple/'
-        }];
+        function fill(id, items, html) {
+            const sec = document.getElementById(id);
+            if (!items.length) return;
+            sec.querySelector('.section-count').textContent = items.length;
+            sec.querySelector('.section-head + div').innerHTML = items.map(html).join('');
+            sec.hidden = false;
+        }
 
-        function renderArticles(articles) {
-            const list = document.getElementById('articles-list');
-            if (!articles || !articles.length) {
-                list.innerHTML = '<p class="empty-msg">아직 작성된 글이 없습니다.</p>';
-                return;
-            }
-            list.innerHTML = articles.map(a => {
+        function renderGames(projects) {
+            const games = projects.filter(p => (p.tags || []).includes('Game'));
+            fill('games', games, g => {
+                const status = g.status === 'Live' ? '' : g.status;
+                const tag = g.url ? 'a' : 'div';
+                return `<${tag} class="game"${g.url ? ` href="${esc(g.url)}"` : ''}>
+                    ${thumb(g.cover, g.name)}
+                    <div class="game-name">${esc(g.name)}${status ? `<span class="game-status">${esc(status)}</span>` : ''}</div>
+                    ${g.description ? `<p class="game-desc">${esc(g.description)}</p>` : ''}
+                </${tag}>`;
+            });
+        }
+
+        function renderReviews(articles) {
+            fill('reviews', articles.filter(a => a.category === 'review'), r => {
+                const { title } = splitTitle(r.title);
+                return `<a class="review" href="${esc(r.url)}">
+                    ${thumb(r.cover, title)}
+                    <div class="review-title">${esc(title)}</div>
+                    ${r.rating != null ? `<div class="stars" aria-label="별점 ${esc(r.rating)}/5">${stars(r.rating)}</div>` : ''}
+                </a>`;
+            });
+        }
+
+        function renderNotes(articles) {
+            fill('notes', articles.filter(a => a.category !== 'review'), a => {
                 const { title, label } = splitTitle(a.title);
-                const sub = [label, ...a.tags.map(t => '#' + t)].filter(Boolean).join(' · ');
-                return `<a href="${esc(a.url)}" class="row" data-tags="${esc(a.tags.join('|'))}">
+                const sub = [label, ...(a.tags || []).map(t => '#' + t)].filter(Boolean).join(' · ');
+                return `<a href="${esc(a.url)}" class="row">
                     <span class="row-title">${esc(title)}</span>
                     <span class="row-meta">${esc(formatDate(a.date))}</span>
                     ${a.description ? `<span class="row-desc">${esc(a.description)}</span>` : ''}
                     ${sub ? `<span class="row-sub">${esc(sub)}</span>` : ''}
                 </a>`;
-            }).join('');
-
-            const tags = [...new Set(articles.flatMap(a => a.tags))];
-            if (tags.length < 2) return;
-            const bar = document.getElementById('tag-filters');
-            bar.innerHTML = ['all', ...tags].map(t =>
-                `<button class="tag-filter-btn${t === 'all' ? ' active' : ''}" data-tag="${esc(t)}">${t === 'all' ? '전체' : esc(t)}</button>`
-            ).join('');
-            bar.addEventListener('click', e => {
-                const btn = e.target.closest('.tag-filter-btn');
-                if (!btn) return;
-                bar.querySelectorAll('.tag-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
-                const tag = btn.dataset.tag;
-                list.querySelectorAll('.row').forEach(row => {
-                    row.style.display = (tag === 'all' || row.dataset.tags.split('|').includes(tag)) ? '' : 'none';
-                });
             });
         }
 
-        function renderProjects(projects) {
-            const all = [...STATIC_PROJECTS, ...(projects || []).filter(p => p.name && p.name.trim())];
-            document.getElementById('projects-list').innerHTML = all.map(p => {
-                const status = p.status === 'Live' ? '' : p.status;
-                const tag = p.url ? 'a' : 'div';
-                const href = p.url ? ` href="${esc(p.url)}"` : '';
-                return `<${tag} class="row"${href}>
-                    <span class="row-title">${esc(p.name)}</span>
-                    <span class="row-meta">${esc(status)}</span>
-                    ${p.description ? `<span class="row-desc">${esc(p.description)}</span>` : ''}
-                    ${p.stack.length ? `<span class="row-sub">${esc(p.stack.join(' · '))}</span>` : ''}
-                </${tag}>`;
-            }).join('');
-        }
-
         function renderBio(bio) {
-            if (!bio) return;
             const edu = (bio['학력'] || bio['Education'] || []).map(item => {
                 const m = item.match(/^(.+?)\s*\((\d{4}[^)]*)\)\s*$/);
                 return m ? { title: m[1].trim(), period: m[2] } : { title: item, period: '' };
@@ -222,7 +236,9 @@
             if (interests.length) html += `<dt>관심 분야</dt><dd>${esc(interests.join(', '))}</dd>`;
             if (edu.length) html += `<dt>학력</dt><dd>${edu.map(e =>
                 `<div>${esc(e.title)}${e.period ? `<span class="period">${esc(e.period)}</span>` : ''}</div>`).join('')}</dd>`;
+            if (!html) return;
             document.getElementById('about-list').innerHTML = html;
+            document.getElementById('about').hidden = false;
         }
 
         async function loadContent() {
@@ -230,12 +246,13 @@
                 const res = await fetch('data/content.json?t=' + Date.now());
                 if (!res.ok) throw new Error('not found');
                 const data = await res.json();
-                renderArticles(data.articles);
-                renderProjects(data.projects);
-                renderBio(data.bio);
+                const articles = data.articles || [];
+                renderGames(data.projects || []);
+                renderReviews(articles);
+                renderNotes(articles);
+                renderBio(data.bio || {});
             } catch (e) {
                 console.warn('content.json 로드 실패:', e.message);
-                renderProjects([]);
             }
         }
 

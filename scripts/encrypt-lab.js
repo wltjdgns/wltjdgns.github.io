@@ -597,12 +597,13 @@ function generateLabEntryPage(entryEncrypted) {
 '<body>\n' +
 '  <div class="container">\n' +
 '    <nav>\n' +
-'      <a href="/" class="logo">WLTJDGNS.LOG</a>\n' +
+'      <a href="/" class="logo">wltjdgns</a>\n' +
 '      <div class="nav-right">\n' +
 '        <button class="nav-toggle" aria-label="\uba54\ub274 \uc5f4\uae30" aria-expanded="false">\u2630</button>\n' +
 '        <div class="nav-links">\n' +
-'          <a href="/#articles">Posts</a>\n' +
-'          <a href="/#projects">Projects</a>\n' +
+'          <a href="/#games">Games</a>\n' +
+'          <a href="/#reviews">Reviews</a>\n' +
+'          <a href="/#notes">Notes</a>\n' +
 '          <a href="/lab/">\uc5f0\uad6c\uae30\ub85d \ud648</a>\n' +
 '        </div>\n' +
 '        <button class="theme-toggle" id="theme-toggle" aria-label="\ud14c\ub9c8 \ubcc0\uacbd">\u2600\ufe0f</button>\n' +
@@ -632,7 +633,7 @@ function generateLabEntryPage(entryEncrypted) {
 '      <div class="content" id="entry-body"></div>\n' +
 '    </div>\n' +
 '\n' +
-'    <footer><p>&copy; 2026 wltjdgns. Recorded with curiosity.</p></footer>\n' +
+'    <footer><p>&copy; 2026 wltjdgns</p></footer>\n' +
 '  </div>\n' +
 '\n' +
 '  <script>\n' +

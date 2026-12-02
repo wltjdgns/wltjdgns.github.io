@@ -1,6 +1,11 @@
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const http = require('http');
+const crypto = require('crypto');
+
+const ASSET_DIR = path.join(__dirname, '..', 'assets', 'notion');
+const IMAGE_EXT = /^\.(png|jpe?g|gif|webp|avif|svg)$/;
 
 const TOKEN = process.env.NOTION_TOKEN;
 const ARTICLES_DB_ID = process.env.NOTION_ARTICLES_DB_ID;
@@ -32,6 +37,59 @@ function notionRequest(endpoint, method = 'GET', body = null) {
     if (body) req.write(JSON.stringify(body));
     req.end();
   });
+}
+
+const fileUrl = f => (f?.type === 'external' ? f.external?.url : f?.file?.url) || null;
+
+function download(url, dest, redirects = 3) {
+  return new Promise((resolve, reject) => {
+    const client = url.startsWith('https:') ? https : http;
+    client.get(url, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+        res.resume();
+        return resolve(download(new URL(res.headers.location, url).href, dest, redirects - 1));
+      }
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error(`HTTP ${res.statusCode}`)); }
+      const tmp = dest + '.tmp';
+      const out = fs.createWriteStream(tmp);
+      res.pipe(out);
+      out.on('finish', () => out.close(() => { fs.renameSync(tmp, dest); resolve(); }));
+      out.on('error', reject);
+    }).on('error', reject);
+  });
+}
+
+// Notion 파일 URL 은 1시간 뒤 만료되므로 저장소로 내려받아 고정 경로를 돌려준다.
+// 같은 파일(서명 쿼리 제외 경로 동일)은 다시 받지 않는다. 실패하면 null.
+async function localizeImage(url) {
+  if (!url) return null;
+  const clean = url.split('?')[0];
+  let ext = '.jpg';
+  try { const e = path.extname(new URL(clean).pathname).toLowerCase(); if (IMAGE_EXT.test(e)) ext = e; } catch { return null; }
+  const name = crypto.createHash('sha1').update(clean).digest('hex').slice(0, 16) + ext;
+  const dest = path.join(ASSET_DIR, name);
+  if (!fs.existsSync(dest)) {
+    try {
+      fs.mkdirSync(ASSET_DIR, { recursive: true });
+      await download(url, dest);
+    } catch (err) {
+      console.warn(`  ⚠ 이미지 다운로드 실패 (${err.message}): ${clean}`);
+      return null;
+    }
+  }
+  return `/assets/notion/${name}`;
+}
+
+async function localizeBlockImages(blocks) {
+  for (const block of blocks || []) {
+    if (block.type === 'image') block.image._local = await localizeImage(fileUrl(block.image));
+    if (block._children) await localizeBlockImages(block._children);
+  }
+}
+
+async function localizeCover(page) {
+  const src = fileUrl(page.cover);
+  return (await localizeImage(src)) || (page.cover?.type === 'external' ? src : null);
 }
 
 function richTextToHtml(richText) {
@@ -107,9 +165,7 @@ function blocksToHtml(blocks) {
         html += '<hr>\n';
         break;
       case 'image': {
-        const imgUrl = block.image.type === 'external'
-          ? block.image.external.url
-          : block.image.file.url;
+        const imgUrl = block.image._local || fileUrl(block.image);
         const caption = (block.image.caption || []).map(r => r.plain_text).join('');
         html += `<figure><img src="${esc(imgUrl)}" alt="${esc(caption)}">`;
         if (caption) html += `<figcaption>${esc(caption)}</figcaption>`;
@@ -173,6 +229,13 @@ function generateArticlePage(article, contentHtml) {
     ? (() => { const [y,m,d] = article.date.split('-'); return `${y}. ${parseInt(m)}. ${parseInt(d)}`; })()
     : '';
   const tags = article.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('');
+  const isReview = article.category === 'review';
+  const stars = isReview && article.rating != null
+    ? `<span class="rating" aria-label="별점 ${article.rating}/5">${'★'.repeat(Math.round(article.rating))}${'☆'.repeat(5 - Math.round(article.rating))}</span>`
+    : '';
+  const cover = article.cover
+    ? `<img class="cover${isReview ? ' poster' : ''}" src="${esc(article.cover)}" alt="">`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -207,6 +270,9 @@ function generateArticlePage(article, contentHtml) {
     .date { font-size: 0.82rem; color: var(--gray); font-family: 'Inter'; }
     .tag { font-size: 0.72rem; padding: 0.15rem 0.6rem; border-radius: 10px; background: var(--surface); color: var(--muted); border: 1px solid var(--border-mid); }
     h1.article-title { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; line-height: 1.2; letter-spacing: -1.5px; margin-bottom: 1rem; }
+    .cover { display: block; width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; margin-bottom: 2rem; }
+    .cover.poster { width: 220px; max-height: none; aspect-ratio: 2 / 3; }
+    .rating { color: #ff6b6b; letter-spacing: 2px; font-size: 0.95rem; }
     .divider { height: 1px; background: var(--border-subtle); margin: 3rem 0; }
     .content p { margin-bottom: 1.4rem; color: var(--content-text); font-weight: 300; }
     .content h1 { font-size: 1.8rem; font-weight: 700; margin: 2.5rem 0 1rem; letter-spacing: -1px; }
@@ -286,21 +352,24 @@ function generateArticlePage(article, contentHtml) {
 <body>
   <div class="container">
     <nav>
-      <a href="/" class="logo">WLTJDGNS.LOG</a>
+      <a href="/" class="logo">wltjdgns</a>
       <div class="nav-right">
         <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
         <div class="nav-links">
-          <a href="/#articles">Posts</a>
-          <a href="/#projects">Projects</a>
+          <a href="/#games">Games</a>
+          <a href="/#reviews">Reviews</a>
+          <a href="/#notes">Notes</a>
           <a href="/#about">About</a>
-          <a href="/lab/">Lab 🔒</a>
+          <a href="/lab/">Lab</a>
         </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="테마 변경">☀️</button>
       </div>
     </nav>
     <header>
+      ${cover}
       <div class="meta">
         <span class="date">${dateStr}</span>
+        ${stars}
         ${tags}
       </div>
       <h1 class="article-title">${esc(article.title)}</h1>
@@ -310,7 +379,7 @@ function generateArticlePage(article, contentHtml) {
       ${contentHtml || '<p style="color:var(--input-text)">내용이 없습니다.</p>'}
     </div>
     <footer>
-      <p>&copy; 2026 wltjdgns. Recorded with curiosity.</p>
+      <p>&copy; 2026 wltjdgns</p>
     </footer>
   </div>
   <script>
@@ -354,6 +423,38 @@ async function fetchArticleBlocks(pageId) {
   return fetchBlocksRecursively(pageId);
 }
 
+const getText = p => p?.rich_text?.[0]?.plain_text || p?.title?.[0]?.plain_text || '';
+
+function mapArticle(page) {
+  const props = page.properties;
+  const slug = getText(props.Slug || props.slug) || null;
+  const rating = (props.Rating || props.별점)?.number;
+  return {
+    id: page.id,
+    slug,
+    title: getText(props.Name || props.제목),
+    description: getText(props.Description || props.설명),
+    date: (props.Date || props.날짜)?.date?.start || '',
+    tags: ((props.Tags || props.태그)?.multi_select || []).map(t => t.name),
+    category: (props.Category || props.분류)?.select?.name === '리뷰' ? 'review' : 'note',
+    rating: typeof rating === 'number' ? rating : null,
+    url: slug ? `/articles/${slug}.html` : '#'
+  };
+}
+
+function mapProject(page) {
+  const props = page.properties;
+  const statusProp = props.상태 || props.Status;
+  return {
+    id: page.id,
+    name: getText(props.제목 || props.Name || props.이름),
+    description: getText(props.한줄소개 || props.Description || props.설명),
+    status: statusProp?.status?.name || statusProp?.select?.name || '예정',
+    tags: ((props['다중 선택'] || props.Tags || props.Stack || props.스택)?.multi_select || []).map(t => t.name),
+    url: (props.URL || props.링크)?.url || null
+  };
+}
+
 async function fetchArticles() {
   const response = await notionRequest(
     `databases/${ARTICLES_DB_ID}/query`,
@@ -362,38 +463,22 @@ async function fetchArticles() {
   );
   if (response.object === 'error') { console.error('Articles DB error:', response.message); return []; }
 
-  const articles = (response.results || []).map(page => {
-    const props = page.properties;
-    const getText = p => p?.rich_text?.[0]?.plain_text || p?.title?.[0]?.plain_text || '';
-    const slug = getText(props.Slug || props.slug) || null;
-    return {
-      id: page.id,
-      slug,
-      title: getText(props.Name || props.제목),
-      description: getText(props.Description || props.설명),
-      date: (props.Date || props.날짜)?.date?.start || '',
-      tags: ((props.Tags || props.태그)?.multi_select || []).map(t => t.name),
-      url: slug ? `/articles/${slug}.html` : '#'
-    };
-  });
+  const articles = [];
+  for (const page of response.results || []) {
+    articles.push({ ...mapArticle(page), cover: await localizeCover(page) });
+  }
   return articles.sort((a, b) => (b.date > a.date ? 1 : -1));
 }
 
 async function fetchProjects() {
   const response = await notionRequest(`databases/${PROJECTS_DB_ID}/query`, 'POST', {});
   if (response.object === 'error') { console.error('Projects DB error:', response.message); return []; }
-  return (response.results || []).map(page => {
-    const props = page.properties;
-    const getText = p => p?.rich_text?.[0]?.plain_text || p?.title?.[0]?.plain_text || '';
-    return {
-      id: page.id,
-      name: getText(props.Name || props.이름),
-      description: getText(props.Description || props.설명),
-      status: (props.Status || props.상태)?.select?.name || '예정',
-      stack: ((props.Stack || props.스택)?.multi_select || []).map(t => t.name),
-      url: (props.URL || props.링크)?.url || null
-    };
-  });
+  const projects = [];
+  for (const page of response.results || []) {
+    const p = mapProject(page);
+    if (p.name) projects.push({ ...p, cover: await localizeCover(page) });
+  }
+  return projects;
 }
 
 async function fetchBioBlocks() {
@@ -434,6 +519,7 @@ async function main() {
   for (const article of articles) {
     if (!article.slug) continue;
     const blocks = await fetchArticleBlocks(article.id);
+    await localizeBlockImages(blocks);
     const contentHtml = blocksToHtml(blocks);
     const html = generateArticlePage(article, contentHtml);
     fs.writeFileSync(path.join(articlesDir, `${article.slug}.html`), html, 'utf8');
@@ -450,4 +536,8 @@ async function main() {
   console.log(`✅ 완료 — 아티클 ${articles.length}개 (페이지 ${generatedCount}개 생성), 프로젝트 ${projects.length}개`);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+module.exports = { mapArticle, mapProject, localizeImage };
+
+if (require.main === module) {
+  main().catch(err => { console.error(err); process.exit(1); });
+}
