@@ -256,7 +256,13 @@
             }
         }
 
-        loadContent();
+        // 내용이 없어 숨겨진 섹션을 가리키는 링크도 숨긴다
+        loadContent().then(() => {
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target && target.hidden) a.hidden = true;
+            });
+        });
     </script>
   <script src="/scripts/theme.js"></script>
 </body>
