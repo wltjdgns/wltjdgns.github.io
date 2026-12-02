@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="naver-site-verification" content="22001d3d0882ef11b539cc93f9620b067e5a0336" />
     <meta name="naver-site-verification" content="a78d7ee99eae50afdcc297c389688b902ef4ef2f" />
-    <title>wltjdgns | 익스플로러의 기록</title>
+    <title>Sunghoon Ji</title>
   <script>(function(){var t=localStorage.getItem("theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
   <link rel="stylesheet" href="/theme.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,208 +14,120 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--bg); color: var(--text); font-family: 'Inter', 'IBM Plex Sans KR', sans-serif; line-height: 1.7; word-break: keep-all; transition: background-color 0.3s, color 0.3s; }
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 3rem; }
-        nav { padding: 2rem 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 4rem; position: relative; }
-        .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -1px; }
-        .nav-links a { color: var(--gray); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--text); }
+        a { color: inherit; }
+        .container { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+
+        nav { padding: 1.6rem 0; display: flex; justify-content: space-between; align-items: center; position: relative; }
+        .logo { font-weight: 600; font-size: 0.95rem; color: var(--text); text-decoration: none; }
         .nav-right { display: flex; align-items: center; }
-        .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; padding: 0.2rem 0.4rem; line-height: 1; }
-                header { margin-bottom: clamp(3rem, 8vh, 6rem); }
-        .bio-label { display: inline-block; padding: 0.2rem 0.8rem; background: var(--bio-label-bg); border-radius: 4px; font-size: 0.75rem; color: var(--accent); margin-bottom: 1.5rem; }
-        .hero-title { font-size: clamp(2rem, 5vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 2rem; letter-spacing: -2px; }
-        .hero-title span { background: linear-gradient(90deg, var(--accent), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .bio-text { font-size: 1.2rem; font-weight: 300; color: var(--muted-text); max-width: 700px; margin-bottom: 2rem; }
-        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
-        .btn { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
-        .btn-primary { background: var(--accent); color: var(--bg); }
-        .btn-primary:hover { opacity: 0.85; }
-        .btn-secondary { border: 1px solid var(--gray); color: var(--text); }
-        .btn-secondary:hover { border-color: var(--text); }
-        .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gray); margin-bottom: 2rem; border-left: 3px solid var(--accent); padding-left: 1rem; }
+        .nav-links a { color: var(--gray); text-decoration: none; margin-left: 1.6rem; font-size: 0.88rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-right .theme-toggle { margin-left: 1.4rem; }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 0.2rem 0.4rem; line-height: 1; }
 
-        /* ── Article Filter ── */
-        .tag-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
-        .tag-filter-btn { padding: 0.35rem 0.9rem; border-radius: 20px; border: 1px solid var(--border); background: none; color: var(--gray); font-size: 0.8rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
-        .tag-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-        .tag-filter-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
-        .grid { display: grid; grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: clamp(3rem, 8vh, 6rem); }
-        .article-item { display: flex; flex-direction: column; gap: 0.4rem; text-decoration: none; color: inherit; padding: 1.5rem; border-radius: 12px; transition: background 0.3s; }
-        .article-item:hover { background: var(--card-bg); }
-        .article-date { font-size: 0.8rem; color: var(--gray); font-family: 'Inter'; }
-        .article-title { font-size: 1.3rem; font-weight: 600; }
-        .article-desc { color: var(--muted); font-size: 0.95rem; font-weight: 300; }
-        .article-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem; }
-        .article-tag { font-size: 0.72rem; padding: 0.15rem 0.6rem; border-radius: 10px; background: var(--surface); color: var(--muted); border: 1px solid var(--border-mid); }
-        .empty-msg { color: var(--muted-dark); font-size: 0.9rem; padding: 1.5rem; }
+        header { padding: clamp(3rem, 12vh, 7rem) 0 clamp(3rem, 8vh, 5rem); border-bottom: 1px solid var(--border); }
+        .name { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+        .affil { margin-top: 1.2rem; font-size: 1.05rem; color: var(--content-text); }
+        .intro { margin-top: 0.4rem; font-size: 1rem; color: var(--muted-text); }
+        .links { margin-top: 1.8rem; display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.95rem; }
+        .links a { text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
+        .links a:hover { text-decoration-color: var(--accent); }
 
-        /* ── Project Grid ── */
-        .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: clamp(3rem, 8vh, 6rem); }
-        .project-card { background: var(--card-bg); padding: 1.8rem; border-radius: 16px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.8rem; transition: border-color 0.3s; }
-        .project-card:hover { border-color: #444; }
-        .project-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
-        .status-badge { font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 10px; font-weight: 600; white-space: nowrap; }
-        .status-live { background: rgba(0, 255, 128, 0.12); color: #00ff80; border: 1px solid rgba(0, 255, 128, 0.2); }
-        .status-dev { background: rgba(255, 200, 0, 0.12); color: #ffc800; border: 1px solid rgba(255, 200, 0, 0.2); }
-        .status-soon { background: rgba(150, 150, 150, 0.1); color: #888; border: 1px solid var(--border); }
-        .project-name { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.5px; }
-        .project-desc { color: var(--muted); font-size: 0.88rem; font-weight: 300; line-height: 1.6; flex: 1; }
-        .project-stack { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-        .stack-tag { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 4px; background: var(--surface-mid); color: var(--stack-text); border: 1px solid var(--border-mid); font-family: 'Inter'; }
-        .btn-mini { align-self: flex-start; padding: 0.5rem 1rem; background: var(--text); color: var(--bg); text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 0.82rem; transition: opacity 0.2s; margin-top: 0.4rem; }
-        .btn-mini:hover { opacity: 0.8; }
-        .btn-mini-ghost { align-self: flex-start; padding: 0.5rem 1rem; background: none; color: var(--muted-dark); border: 1px solid var(--border-mid); border-radius: 8px; font-weight: 600; font-size: 0.82rem; margin-top: 0.4rem; cursor: default; }
+        section { display: grid; grid-template-columns: 150px 1fr; gap: 2rem; padding: 3rem 0; border-bottom: 1px solid var(--border); }
+        .section-title { font-size: 0.88rem; font-weight: 400; color: var(--gray); padding-top: 0.15rem; }
 
-        /* ── About Section ── */
-        .about-section { margin-bottom: clamp(3rem, 8vh, 6rem); }
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-        .about-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; }
-        .about-card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 1rem; }
-        .chip-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .chip { padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.82rem; background: var(--surface); border: 1px solid var(--border-mid); color: var(--chip-text); }
-        /* ── Todo List ── */
-        .todo-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); }
-        .todo-item:last-child { border-bottom: none; }
-        .todo-checkbox { font-size: 0.9rem; flex-shrink: 0; line-height: 1; }
-        .todo-text { font-size: 0.9rem; color: var(--text); font-weight: 300; }
-        .todo-item.done .todo-text { text-decoration: line-through; opacity: 0.45; }
-        .todo-item.done .todo-checkbox { opacity: 0.45; }
-        .todo-done-details { border: none; margin-top: 0.5rem; }
-        .todo-done-details summary { font-size: 0.78rem; color: var(--gray); cursor: pointer; padding: 0.4rem 0; list-style: none; display: flex; align-items: center; gap: 0.4rem; }
-        .todo-done-details summary::before { content: '▶'; font-size: 0.55rem; color: var(--gray); transition: transform 0.2s; }
-        .todo-done-details[open] summary::before { transform: rotate(90deg); }
-        .todo-done-details summary:hover { color: var(--text); }
-        .todo-done-content { padding-top: 0.3rem; }
-        .edu-item { padding: 0.7rem 0; border-bottom: 1px solid var(--border-subtle); }
-        .edu-item:last-child { border-bottom: none; }
-        .edu-item-title { font-size: 0.9rem; color: var(--text); font-weight: 400; }
-        .edu-item-period { font-size: 0.75rem; color: var(--gray); margin-top: 0.15rem; font-family: 'Inter'; }
-        .about-bottom { margin-top: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
-        .about-principle { font-size: 0.9rem; color: var(--muted); font-weight: 300; max-width: 600px; }
+        .tag-filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; font-size: 0.85rem; }
+        .tag-filter-btn { background: none; border: none; color: var(--gray); cursor: pointer; font: inherit; padding: 0; }
+        .tag-filter-btn:hover { color: var(--text); }
+        .tag-filter-btn.active { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 
-        footer { padding: 4rem 0; border-top: 1px solid var(--border); color: var(--muted-dark); font-size: 0.8rem; display: flex; justify-content: space-between; }
+        .row { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1.5rem; padding: 0.9rem 0; text-decoration: none; color: inherit; border-top: 1px solid var(--border-subtle); }
+        .row:first-child { border-top: none; padding-top: 0; }
+        .row-title { font-size: 1.02rem; font-weight: 500; line-height: 1.5; }
+        a.row:hover .row-title { color: var(--accent); }
+        .row-meta { font-size: 0.82rem; color: var(--gray); white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .row-desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted-text); }
+        .row-sub { grid-column: 1 / -1; font-size: 0.8rem; color: var(--gray); }
+        .empty-msg { color: var(--gray); font-size: 0.9rem; }
 
-        /* ── Responsive ── */
+        dl { display: grid; grid-template-columns: 90px 1fr; gap: 0.9rem 1.5rem; font-size: 0.95rem; }
+        dt { color: var(--gray); font-size: 0.88rem; padding-top: 0.05rem; }
+        dd div + div { margin-top: 0.35rem; }
+        .period { color: var(--gray); font-size: 0.82rem; margin-left: 0.5rem; font-variant-numeric: tabular-nums; }
 
-        /* 모바일: 햄버거 메뉴 */
+        footer { padding: 2.5rem 0 3.5rem; color: var(--gray); font-size: 0.82rem; display: flex; justify-content: space-between; }
+        footer a { text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
         @media (max-width: 767px) {
             .nav-toggle { display: block; }
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--card-bg);
-                border-bottom: 1px solid var(--border);
-                padding: 0.5rem 0;
-                z-index: 100;
-            }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0; z-index: 100; }
             .nav-links.open { display: flex; flex-direction: column; }
-            .nav-links a { margin-left: 0; padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--border-subtle); }
-            .nav-links a:last-child { border-bottom: none; }
+            .nav-links a { margin-left: 0; padding: 0.8rem 1.2rem; }
+            .nav-right .theme-toggle { margin-left: 0.6rem; }
         }
-
-        /* 640px 이하: 1열 그리드, 푸터 세로 */
         @media (max-width: 640px) {
-            .container { padding: 0 1.2rem; }
-            .about-grid { grid-template-columns: 1fr; }
-            .project-grid { grid-template-columns: 1fr; }
-            .about-bottom { flex-direction: column; align-items: flex-start; }
-            footer { flex-direction: column; gap: 0.5rem; }
-        }
-
-        /* 480px 이하: 소형 모바일 */
-        @media (max-width: 480px) {
-            .bio-text { font-size: 1rem; }
-            .hero-title { letter-spacing: -1px; }
-        }
-
-        /* 울트라와이드 (1600px+) */
-        @media (min-width: 1600px) {
-            .container { max-width: 1400px; padding: 0 4rem; }
-            .bio-text { font-size: 1.35rem; }
-            .project-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+            .container { padding: 0 1.25rem; }
+            section { grid-template-columns: 1fr; gap: 1.2rem; padding: 2.4rem 0; }
+            .row { grid-template-columns: 1fr; }
+            .row-meta { grid-row: 1; }
+            dl { grid-template-columns: 1fr; gap: 0.2rem; }
+            dd + dt { margin-top: 1rem; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <nav>
-            <div class="logo">WLTJDGNS.LOG</div>
+            <a href="/" class="logo">wltjdgns</a>
             <div class="nav-right">
                 <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
                 <div class="nav-links">
                     <a href="#articles">Articles</a>
                     <a href="#projects">Projects</a>
                     <a href="#about">About</a>
-                    <a href="/lab/">Lab 🔒</a>
+                    <a href="/lab/">Lab</a>
                 </div>
                 <button class="theme-toggle" id="theme-toggle" aria-label="테마 변경">☀️</button>
             </div>
         </nav>
 
         <header id="bio">
-            <span class="bio-label">Explorer & Developer</span>
-            <p class="bio-text">독수리타법 컴퓨터 공학도</p>
-            <div class="btn-group">
-                <a href="/appleapple/" class="btn btn-primary">사과게임 플레이</a>
-                <a href="https://github.com/wltjdgns" class="btn btn-secondary">GitHub 방문</a>
-            </div>
+            <h1 class="name">Sunghoon Ji</h1>
+            <p class="affil" id="affil"></p>
+            <p class="intro" id="intro">독수리타법 컴퓨터 공학도.</p>
+            <p class="links">
+                <a href="https://github.com/wltjdgns">GitHub</a>
+                <a href="#articles">Articles</a>
+                <a href="/appleapple/">사과게임</a>
+            </p>
         </header>
 
-        <!-- ── Articles ── -->
         <section id="articles">
-            <h2 class="section-title">Recent Articles</h2>
-            <div class="tag-filters">
-                <button class="tag-filter-btn active" data-tag="all">All</button>
-                <button class="tag-filter-btn" data-tag="게임개발">게임개발</button>
-                <button class="tag-filter-btn" data-tag="백엔드">백엔드</button>
-                <button class="tag-filter-btn" data-tag="회고">회고</button>
-                <button class="tag-filter-btn" data-tag="ML">ML</button>
+            <h2 class="section-title">Articles</h2>
+            <div>
+                <div class="tag-filters" id="tag-filters"></div>
+                <div id="articles-list"></div>
             </div>
-            <div class="grid" id="articles-grid"></div>
         </section>
 
-        <!-- ── Projects ── -->
         <section id="projects">
             <h2 class="section-title">Projects</h2>
-            <div class="project-grid" id="projects-grid"></div>
+            <div id="projects-list"></div>
         </section>
 
-        <!-- ── About ── -->
-        <section id="about" class="about-section">
+        <section id="about">
             <h2 class="section-title">About</h2>
-            <div class="about-grid">
-                <div class="about-card">
-                    <p class="about-card-label">관심 분야</p>
-                    <div class="chip-group" id="chip-group"></div>
-                </div>
-                <div class="about-card">
-                    <p class="about-card-label">Todo</p>
-                    <div id="todo-container"></div>
-                </div>
-            </div>
-            <div class="about-card" id="edu-card" style="margin-top:1rem;display:none;">
-                <p class="about-card-label">Education</p>
-                <div id="edu-container"></div>
-            </div>
-            <div class="about-bottom">
-                <p class="about-principle" id="about-principle"></p>
-                <a href="https://github.com/wltjdgns" class="btn btn-secondary" style="white-space: nowrap;">GitHub →</a>
-            </div>
+            <dl id="about-list"></dl>
         </section>
 
         <footer>
-            <p>&copy; 2026 wltjdgns. Recorded with curiosity.</p>
-            <p><a href="https://github.com/wltjdgns" style="color: inherit; text-decoration: none;">GitHub</a></p>
+            <p>&copy; 2026 Sunghoon Ji</p>
+            <a href="https://github.com/wltjdgns">github.com/wltjdgns</a>
         </footer>
     </div>
 
     <script>
-        // ── 테마 토글 ──
-
-        // ── 햄버거 메뉴 ──
         const toggle = document.querySelector('.nav-toggle');
         const navLinks = document.querySelector('.nav-links');
         toggle.addEventListener('click', () => {
@@ -233,120 +145,89 @@
 
         const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-        function formatDate(d) {
-            if (!d) return '';
-            const [y, m, day] = d.split('-');
-            return `${y}. ${parseInt(m)}. ${parseInt(day)}`;
-        }
+        const formatDate = d => d ? d.slice(0, 7).replace('-', '.') : '';
 
-        function bindFilters() {
-            const btns = document.querySelectorAll('.tag-filter-btn');
-            btns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    btns.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    const tag = this.dataset.tag;
-                    document.querySelectorAll('.article-item').forEach(item => {
-                        item.style.display = (tag === 'all' || item.dataset.tags.includes(tag)) ? 'flex' : 'none';
-                    });
+        // "[Computer Vision] Epipolar Geometry" → 제목과 분류를 나눠서 표시
+        const splitTitle = t => {
+            const m = String(t).match(/^\[([^\]]+)\]\s*(.+)$/);
+            return m ? { title: m[2], label: m[1] } : { title: t, label: '' };
+        };
+
+        // Notion 에 없는 고정 프로젝트 (같은 도메인에서 서비스 중)
+        const STATIC_PROJECTS = [{
+            name: '사과게임',
+            description: '합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.',
+            status: 'Live',
+            stack: ['JavaScript', 'Firebase'],
+            url: '/appleapple/'
+        }];
+
+        function renderArticles(articles) {
+            const list = document.getElementById('articles-list');
+            if (!articles || !articles.length) {
+                list.innerHTML = '<p class="empty-msg">아직 작성된 글이 없습니다.</p>';
+                return;
+            }
+            list.innerHTML = articles.map(a => {
+                const { title, label } = splitTitle(a.title);
+                const sub = [label, ...a.tags.map(t => '#' + t)].filter(Boolean).join(' · ');
+                return `<a href="${esc(a.url)}" class="row" data-tags="${esc(a.tags.join('|'))}">
+                    <span class="row-title">${esc(title)}</span>
+                    <span class="row-meta">${esc(formatDate(a.date))}</span>
+                    ${a.description ? `<span class="row-desc">${esc(a.description)}</span>` : ''}
+                    ${sub ? `<span class="row-sub">${esc(sub)}</span>` : ''}
+                </a>`;
+            }).join('');
+
+            const tags = [...new Set(articles.flatMap(a => a.tags))];
+            if (tags.length < 2) return;
+            const bar = document.getElementById('tag-filters');
+            bar.innerHTML = ['all', ...tags].map(t =>
+                `<button class="tag-filter-btn${t === 'all' ? ' active' : ''}" data-tag="${esc(t)}">${t === 'all' ? '전체' : esc(t)}</button>`
+            ).join('');
+            bar.addEventListener('click', e => {
+                const btn = e.target.closest('.tag-filter-btn');
+                if (!btn) return;
+                bar.querySelectorAll('.tag-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+                const tag = btn.dataset.tag;
+                list.querySelectorAll('.row').forEach(row => {
+                    row.style.display = (tag === 'all' || row.dataset.tags.split('|').includes(tag)) ? '' : 'none';
                 });
             });
         }
 
-        function renderArticles(articles) {
-            const grid = document.getElementById('articles-grid');
-            if (!articles || articles.length === 0) {
-                grid.innerHTML = '<p class="empty-msg">아직 작성된 글이 없습니다.</p>';
-                return;
-            }
-            grid.innerHTML = articles.map(a => `
-                <a href="${esc(a.url)}" class="article-item" data-tags="${esc(a.tags.join(' '))}">
-                    <span class="article-date">${esc(formatDate(a.date))}</span>
-                    <h3 class="article-title">${esc(a.title)}</h3>
-                    <p class="article-desc">${esc(a.description)}</p>
-                    <div class="article-tags">${a.tags.map(t => `<span class="article-tag">#${esc(t)}</span>`).join('')}</div>
-                </a>
-            `).join('');
-            bindFilters();
-        }
-
         function renderProjects(projects) {
-            const grid = document.getElementById('projects-grid');
-            if (!projects || projects.length === 0) {
-                grid.innerHTML = '<p class="empty-msg">아직 등록된 프로젝트가 없습니다.</p>';
-                return;
-            }
-            const statusMap = {
-                'Live':   { cls: 'status-live', label: '● Live' },
-                '개발중': { cls: 'status-dev',  label: '⚙ 개발중' },
-                '예정':   { cls: 'status-soon', label: '📅 예정' }
-            };
-            grid.innerHTML = projects.map(p => {
-                const s = statusMap[p.status] || statusMap['예정'];
-                const btn = p.url
-                    ? `<a href="${esc(p.url)}" class="btn-mini" target="_blank" rel="noopener">열기 →</a>`
-                    : `<span class="btn-mini-ghost">${esc(p.status)}</span>`;
-                return `<div class="project-card">
-                    <div class="project-card-header">
-                        <span class="project-name">${esc(p.name)}</span>
-                        <span class="status-badge ${s.cls}">${s.label}</span>
-                    </div>
-                    <p class="project-desc">${esc(p.description)}</p>
-                    <div class="project-stack">${p.stack.map(t => `<span class="stack-tag">${esc(t)}</span>`).join('')}</div>
-                    ${btn}
-                </div>`;
+            const all = [...STATIC_PROJECTS, ...(projects || []).filter(p => p.name && p.name.trim())];
+            document.getElementById('projects-list').innerHTML = all.map(p => {
+                const status = p.status === 'Live' ? '' : p.status;
+                const tag = p.url ? 'a' : 'div';
+                const href = p.url ? ` href="${esc(p.url)}"` : '';
+                return `<${tag} class="row"${href}>
+                    <span class="row-title">${esc(p.name)}</span>
+                    <span class="row-meta">${esc(status)}</span>
+                    ${p.description ? `<span class="row-desc">${esc(p.description)}</span>` : ''}
+                    ${p.stack.length ? `<span class="row-sub">${esc(p.stack.join(' · '))}</span>` : ''}
+                </${tag}>`;
             }).join('');
         }
 
         function renderBio(bio) {
             if (!bio) return;
-
+            const edu = (bio['학력'] || bio['Education'] || []).map(item => {
+                const m = item.match(/^(.+?)\s*\((\d{4}[^)]*)\)\s*$/);
+                return m ? { title: m[1].trim(), period: m[2] } : { title: item, period: '' };
+            });
             const interests = bio['관심 분야'] || [];
-            if (interests.length) {
-                document.getElementById('chip-group').innerHTML =
-                    interests.map(i => `<span class="chip">${esc(i)}</span>`).join('');
-            }
+            const intro = (bio['소개'] || []).join(' ');
 
-            const todoItems = bio['Todo'] || [];
-            if (todoItems.length) {
-                const pending = todoItems.filter(i => !i.checked);
-                const done = todoItems.filter(i => i.checked);
-                let todoHtml = '';
-                todoHtml += pending.map(i => `<div class="todo-item">
-                    <span class="todo-checkbox">☐</span>
-                    <span class="todo-text">${esc(i.text)}</span>
-                </div>`).join('');
-                if (done.length) {
-                    todoHtml += `<details class="todo-done-details">
-                        <summary>완료 (${done.length})</summary>
-                        <div class="todo-done-content">${done.map(i => `<div class="todo-item done">
-                            <span class="todo-checkbox">☑</span>
-                            <span class="todo-text">${esc(i.text)}</span>
-                        </div>`).join('')}</div>
-                    </details>`;
-                }
-                document.getElementById('todo-container').innerHTML = todoHtml;
-            }
+            if (edu.length) document.getElementById('affil').textContent = edu[0].title;
+            if (intro) document.getElementById('intro').textContent = '독수리타법 컴퓨터 공학도. ' + intro;
 
-            const edu = bio['학력'] || bio['Education'] || [];
-            if (edu.length) {
-                const card = document.getElementById('edu-card');
-                card.style.display = 'block';
-                document.getElementById('edu-container').innerHTML = edu.map(item => {
-                    const match = item.match(/^(.+?)\s*\((\d{4}[^)]*)\)\s*$/);
-                    const title = match ? match[1].trim() : item;
-                    const period = match ? match[2] : '';
-                    return `<div class="edu-item">
-                        <div class="edu-item-title">${esc(title)}</div>
-                        ${period ? `<div class="edu-item-period">${esc(period)}</div>` : ''}
-                    </div>`;
-                }).join('');
-            }
-
-            const intro = bio['소개'] || [];
-            if (intro.length) {
-                document.getElementById('about-principle').textContent = intro.join(' ');
-            }
+            let html = '';
+            if (interests.length) html += `<dt>관심 분야</dt><dd>${esc(interests.join(', '))}</dd>`;
+            if (edu.length) html += `<dt>학력</dt><dd>${edu.map(e =>
+                `<div>${esc(e.title)}${e.period ? `<span class="period">${esc(e.period)}</span>` : ''}</div>`).join('')}</dd>`;
+            document.getElementById('about-list').innerHTML = html;
         }
 
         async function loadContent() {
@@ -359,7 +240,7 @@
                 renderBio(data.bio);
             } catch (e) {
                 console.warn('content.json 로드 실패:', e.message);
-                bindFilters();
+                renderProjects([]);
             }
         }
 
