@@ -601,7 +601,7 @@ function generateLabEntryPage(entryEncrypted) {
 '      <div class="nav-right">\n' +
 '        <button class="nav-toggle" aria-label="\uba54\ub274 \uc5f4\uae30" aria-expanded="false">\u2630</button>\n' +
 '        <div class="nav-links">\n' +
-'          <a href="/#articles">Articles</a>\n' +
+'          <a href="/#articles">Posts</a>\n' +
 '          <a href="/#projects">Projects</a>\n' +
 '          <a href="/lab/">\uc5f0\uad6c\uae30\ub85d \ud648</a>\n' +
 '        </div>\n' +

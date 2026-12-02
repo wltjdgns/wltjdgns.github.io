@@ -290,7 +290,7 @@ function generateArticlePage(article, contentHtml) {
       <div class="nav-right">
         <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
         <div class="nav-links">
-          <a href="/#articles">Articles</a>
+          <a href="/#articles">Posts</a>
           <a href="/#projects">Projects</a>
           <a href="/#about">About</a>
           <a href="/lab/">Lab 🔒</a>
