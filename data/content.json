@@ -3,11 +3,15 @@
   "projects": [
     {
       "id": "3669d6f8-00b4-8014-a0b1-f8bc3adfbc2c",
-      "name": "",
-      "description": "",
-      "status": "예정",
-      "stack": [],
-      "url": null
+      "name": "사과사과게임",
+      "description": "합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.",
+      "status": "Live",
+      "tags": [
+        "Game",
+        "VC"
+      ],
+      "url": "https://jikeho.com/appleapple/",
+      "cover": "/assets/notion/5b1dd75afba107ba.jpg"
     }
   ],
   "bio": {
@@ -66,5 +70,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-02T00:40:15.057Z"
+  "updatedAt": "2026-12-02T18:41:26.943Z"
 }
