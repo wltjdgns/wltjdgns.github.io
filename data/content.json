@@ -17,6 +17,17 @@
   ],
   "projects": [
     {
+      "id": "42d9d6f8-00b4-81bf-8822-ff15f02c5aa3",
+      "name": "실타래 뽑기",
+      "description": "겹쳐 쌓인 실뭉치를 위에서부터 뽑아 같은 색 실패에 감는 퍼즐. 한 판씩, 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/yarnpull/",
+      "cover": "/assets/notion/6a8f62e42882314b.png"
+    },
+    {
       "id": "42d9d6f8-00b4-81b5-ae9f-ef11ace41d36",
       "name": "색깔 정류장",
       "description": "색이 맞는 버스에 승객을 태우는 퍼즐. 한 판씩, 광고 없음.",
@@ -30,7 +41,7 @@
     {
       "id": "42d9d6f8-00b4-810d-ae0c-e4348ecd6a22",
       "name": "슬리더링크",
-      "description": "점 사이에 선을 그어 하나의 고리를 만드는 퍼즐. 혼자 풀거나 친구와 겨루���, 광고 없음.",
+      "description": "점 사이에 선을 그어 하나의 고리를 만드는 퍼즐. 혼자 풀거나 친구와 겨루기, 광고 없음.",
       "status": "Live",
       "tags": [
         "Game"
@@ -74,7 +85,7 @@
     {
       "id": "42d9d6f8-00b4-819d-b32a-d3dbb321719e",
       "name": "노노그램",
-      "description": "숫자 단서로 칸을 칠하는 퍼즐. 혼자 풀거�� 친구와 겨루기, 광고 없음.",
+      "description": "",
       "status": "Live",
       "tags": [
         "Game"
@@ -109,5 +120,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T16:15:26.301Z"
+  "updatedAt": "2026-12-05T16:59:33.134Z"
 }
