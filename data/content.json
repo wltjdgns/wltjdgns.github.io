@@ -1,5 +1,20 @@
 {
-  "articles": [],
+  "articles": [
+    {
+      "id": "42d9d6f8-00b4-811f-89bd-d55ba6104493",
+      "slug": "rescene",
+      "title": "ReScene: Relightable and Reflective Synthetic Dataset",
+      "description": "평면 반사체가 있는 Blender 합성 장면 49개와 8가지 조명 환경의 정답 이미지를 담은 공개 데이터셋 ReScene 소개와 링크.",
+      "date": "2026-12-05",
+      "tags": [
+        "CV"
+      ],
+      "category": "note",
+      "rating": null,
+      "url": "/articles/rescene.html",
+      "cover": null
+    }
+  ],
   "projects": [
     {
       "id": "3669d6f8-00b4-8014-a0b1-f8bc3adfbc2c",
@@ -70,5 +85,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T05:05:40.722Z"
+  "updatedAt": "2026-12-05T14:13:29.360Z"
 }
