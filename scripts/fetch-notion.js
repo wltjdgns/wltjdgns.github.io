@@ -445,13 +445,18 @@ function mapArticle(page) {
 function mapProject(page) {
   const props = page.properties;
   const statusProp = props.상태 || props.Status;
+  const tags = ((props['다중 선택'] || props.Tags || props.Stack || props.스택)?.multi_select || []).map(t => t.name);
+  const status = statusProp?.status?.name || statusProp?.select?.name || '예정';
+  const url = (props.URL || props.링크)?.url || null;
+  // ponytail: Notion API가 가끔 Game 표시를 비워서 돌려준다(원인 미확인). 사이트 안 게임 주소이고 Live면 Game으로 본다.
+  if (!tags.length && status === 'Live' && /^https:\/\/jikeho\.com\/[a-z0-9-]+\/$/.test(url || '')) tags.push('Game');
   return {
     id: page.id,
     name: getText(props.제목 || props.Name || props.이름),
     description: getText(props.한줄소개 || props.Description || props.설명),
-    status: statusProp?.status?.name || statusProp?.select?.name || '예정',
-    tags: ((props['다중 선택'] || props.Tags || props.Stack || props.스택)?.multi_select || []).map(t => t.name),
-    url: (props.URL || props.링크)?.url || null
+    status,
+    tags,
+    url
   };
 }
 
