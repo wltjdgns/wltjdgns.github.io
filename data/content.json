@@ -20,10 +20,8 @@
       "id": "42d9d6f8-00b4-81bf-8822-ff15f02c5aa3",
       "name": "실타래 뽑기",
       "description": "겹쳐 쌓인 실뭉치를 위에서부터 뽑아 같은 색 실패에 감는 퍼즐. 한 판씩, 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
+      "status": "완료",
+      "tags": [],
       "url": "https://jikeho.com/yarnpull/",
       "cover": "/assets/notion/6a8f62e42882314b.png"
     },
@@ -74,7 +72,7 @@
     {
       "id": "42d9d6f8-00b4-8198-a2e8-ee7f0c8539ee",
       "name": "스도쿠",
-      "description": "광고 없는 스도쿠. 혼자 풀거나 친구와 같은 퍼즐로 겨루기.",
+      "description": "광고 없는 스도쿠. 혼자 풀거나 친구와 같은 ��즐로 겨루기.",
       "status": "Live",
       "tags": [
         "Game"
@@ -85,7 +83,7 @@
     {
       "id": "42d9d6f8-00b4-819d-b32a-d3dbb321719e",
       "name": "노노그램",
-      "description": "",
+      "description": "숫자 단서로 칸을 칠하는 퍼즐. 혼자 풀거나 친구와 겨루기, 광고 없음.",
       "status": "Live",
       "tags": [
         "Game"
@@ -120,5 +118,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T16:59:33.134Z"
+  "updatedAt": "2026-12-05T19:01:19.768Z"
 }
