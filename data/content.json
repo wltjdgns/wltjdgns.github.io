@@ -17,6 +17,17 @@
   ],
   "projects": [
     {
+      "id": "42d9d6f8-00b4-8123-81e2-d38efc3aa229",
+      "name": "픽셀 치우기",
+      "description": "색 큐브 그림을 같은 색 발사대로 치우는 퍼즐. 한 판씩, 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/pixelclear/",
+      "cover": "/assets/notion/613ab6b2325df1e3.png"
+    },
+    {
       "id": "42d9d6f8-00b4-8147-952a-fabe7366584d",
       "name": "숫자 게이트 달리기",
       "description": "게이트를 골라 무리를 불리는 3D 달리기. 한 판씩 깨고 업그레이드, 광고 없음.",
@@ -51,10 +62,13 @@
     },
     {
       "id": "3669d6f8-00b4-8014-a0b1-f8bc3adfbc2c",
-      "name": "사과사과게임",
+      "name": "사과���과게임",
       "description": "합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.",
       "status": "Live",
-      "tags": [],
+      "tags": [
+        "Game",
+        "VC"
+      ],
       "url": "https://jikeho.com/appleapple/",
       "cover": "/assets/notion/5b1dd75afba107ba.jpg"
     }
@@ -73,5 +87,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T14:52:14.044Z"
+  "updatedAt": "2026-12-05T15:20:52.954Z"
 }
