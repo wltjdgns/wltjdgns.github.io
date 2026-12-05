@@ -4,7 +4,7 @@
       "id": "42d9d6f8-00b4-811f-89bd-d55ba6104493",
       "slug": "rescene",
       "title": "ReScene: Relightable and Reflective Synthetic Dataset",
-      "description": "평면 반사체가 있는 Blender 합성 장면 49개와 8가지 조명 환경의 정답 이미지를 담은 공개 데이터셋 ReScene 소개와 링크.",
+      "description": "",
       "date": "2026-12-05",
       "tags": [
         "CV"
@@ -17,14 +17,44 @@
   ],
   "projects": [
     {
+      "id": "42d9d6f8-00b4-8147-952a-fabe7366584d",
+      "name": "숫자 게이트 달리기",
+      "description": "게이트를 골라 무리를 불리는 3D 달리기. 한 판씩 깨고 업그레이드, 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/gaterun/",
+      "cover": "/assets/notion/96150ca1c34e13f2.png"
+    },
+    {
+      "id": "42d9d6f8-00b4-8198-a2e8-ee7f0c8539ee",
+      "name": "스도쿠",
+      "description": "광고 없는 스도쿠. 혼자 풀거나 친구와 같은 퍼즐로 겨루기.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/sudoku/",
+      "cover": "/assets/notion/5efcdfe29c06081c.png"
+    },
+    {
+      "id": "42d9d6f8-00b4-819d-b32a-d3dbb321719e",
+      "name": "노노그램",
+      "description": "숫자 단서로 칸을 칠하는 퍼즐. 혼자 풀거나 친구와 겨루기, 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/nonogram/",
+      "cover": "/assets/notion/2c1face9e4a0afe0.png"
+    },
+    {
       "id": "3669d6f8-00b4-8014-a0b1-f8bc3adfbc2c",
       "name": "사과사과게임",
       "description": "합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.",
       "status": "Live",
-      "tags": [
-        "Game",
-        "VC"
-      ],
+      "tags": [],
       "url": "https://jikeho.com/appleapple/",
       "cover": "/assets/notion/5b1dd75afba107ba.jpg"
     }
@@ -35,48 +65,6 @@
       "Computer Vision",
       "Sensor Fusion"
     ],
-    "Todo": [
-      {
-        "text": "DSEC dataset 다운 받아서 내부 파일 분석",
-        "checked": false
-      },
-      {
-        "text": "M3ED dataset 다운 받아서 내부 파일 분석",
-        "checked": false
-      },
-      {
-        "text": "DSEC를 발전시킨 dataset 싹 다 찾기",
-        "checked": false
-      },
-      {
-        "text": "M3ED를 발전시킨 dataset 싹 다 찾기",
-        "checked": false
-      },
-      {
-        "text": "DSEC를 dataset으로 쓴 논문들 list up & task 별로 분류",
-        "checked": false
-      },
-      {
-        "text": "M3ED를 dataset으로 쓴 논문들 list up & task 별로 분류",
-        "checked": false
-      },
-      {
-        "text": "EVWaymo paper reading",
-        "checked": false
-      },
-      {
-        "text": "FPS 조절해서 실제 sync data 확인해보기",
-        "checked": false
-      },
-      {
-        "text": "OSC 견적",
-        "checked": false
-      },
-      {
-        "text": "D1 옮기기",
-        "checked": false
-      }
-    ],
     "소개": [
       "여러가지 하고 싶은게 있으면 바로 해보는 편입니다."
     ],
@@ -85,5 +73,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T14:13:29.360Z"
+  "updatedAt": "2026-12-05T14:40:07.634Z"
 }
