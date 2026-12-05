@@ -17,6 +17,17 @@
   ],
   "projects": [
     {
+      "id": "42d9d6f8-00b4-8186-ba1b-f5f6d42d0e32",
+      "name": "마법 학교 운동회",
+      "description": "미니골프·승부차기·농구 슛·야구 타격 네 종목. 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/sports/",
+      "cover": "/assets/notion/214ac406907687b5.png"
+    },
+    {
       "id": "42d9d6f8-00b4-8128-84be-dfb92410c2e0",
       "name": "지하 수정 캐기",
       "description": "마법 학교 지하를 파 내려가며 수정을 캐는 픽셀 게임. 광고 없음.",
@@ -162,5 +173,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T21:43:30.634Z"
+  "updatedAt": "2026-12-05T21:48:18.296Z"
 }
