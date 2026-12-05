@@ -114,7 +114,7 @@
     {
       "id": "3669d6f8-00b4-8014-a0b1-f8bc3adfbc2c",
       "name": "사과사과게임",
-      "description": "합이 10이 되도록 숫자 사과를 묶어 지��는 퍼즐. 혼자, 대전, 협력 모드.",
+      "description": "합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.",
       "status": "Live",
       "tags": [
         "Game",
@@ -138,5 +138,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T20:00:42.802Z"
+  "updatedAt": "2026-12-05T20:03:26.023Z"
 }
