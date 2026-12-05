@@ -17,6 +17,17 @@
   ],
   "projects": [
     {
+      "id": "42d9d6f8-00b4-8177-9254-d46299397f46",
+      "name": "행성 합치기",
+      "description": "떨어뜨려 같은 천체끼리 합치는 물리 퍼즐. 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/mergedrop/",
+      "cover": "/assets/notion/d74866c663ebd874.png"
+    },
+    {
       "id": "42d9d6f8-00b4-81bf-8822-ff15f02c5aa3",
       "name": "실타래 뽑기",
       "description": "겹쳐 쌓인 실뭉치를 위에서부터 뽑아 같은 색 실패에 감는 퍼즐. 한 판씩, 광고 없음.",
@@ -72,7 +83,7 @@
     {
       "id": "42d9d6f8-00b4-8198-a2e8-ee7f0c8539ee",
       "name": "스도쿠",
-      "description": "광고 없는 스도쿠. 혼자 풀거나 친구와 같은 ��즐로 겨루기.",
+      "description": "광고 없는 스도쿠. 혼자 풀거나 친구와 같은 퍼즐로 겨루기.",
       "status": "Live",
       "tags": [
         "Game"
@@ -118,5 +129,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-05T19:01:19.768Z"
+  "updatedAt": "2026-12-05T19:45:51.040Z"
 }
