@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게임 허브 · jikeho</title>
+  <meta name="description" content="광고 없이 즐기는 웹 게임 모음. 두뇌 게임, 퍼즐, 킬링타임, 카드, 스포츠. 혼자 하거나 친구와 같이.">
+  <link rel="canonical" href="https://jikeho.com/gamehub/">
+  <script>(function(){var t=localStorage.getItem("theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --c-game: #ff9f43; --c-multi: #4cc9f0; }
+    [data-theme="light"] { --c-game: #c2610c; --c-multi: #0b7fa5; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', 'IBM Plex Sans KR', sans-serif; line-height: 1.6; word-break: keep-all; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    nav { padding: 1.4rem 0; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 600; font-size: 0.95rem; }
+    .theme-toggle { background: none; border: 1px solid var(--border-mid); color: var(--text); border-radius: 8px; min-width: 44px; min-height: 44px; font-size: 1rem; cursor: pointer; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-top: 1.2rem; }
+    .lead { color: var(--gray); margin-top: 0.4rem; font-size: 0.95rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.6rem 0 1.2rem; }
+    .chip { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--border-mid); background: var(--card-bg); color: var(--chip-text); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .chip.multi[aria-pressed="true"] { background: var(--c-multi); border-color: var(--c-multi); color: #06151b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+    .card { display: flex; flex-direction: column; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+    .card:hover, .card:focus-visible { border-color: var(--c-game); transform: translateY(-2px); outline: none; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--surface); }
+    .body { padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .name { font-size: 1.05rem; font-weight: 600; }
+    .desc { font-size: 0.88rem; color: var(--muted-text); flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+    .tag { font-size: 0.76rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--border-mid); color: var(--chip-text); }
+    .tag.genre { color: var(--c-game); border-color: var(--c-game); }
+    .tag.multi { color: var(--c-multi); border-color: var(--c-multi); }
+    .empty { color: var(--gray); padding: 3rem 0; text-align: center; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; } .body { padding: 0.7rem 0.75rem 0.9rem; } .name { font-size: 0.98rem; } .desc { font-size: 0.82rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="logo">jikeho</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="테마 변경">☀️</button>
+    </nav>
+    <h1>게임 허브</h1>
+    <p class="lead">광고 없이 바로 하는 웹 게임 <span id="count"></span></p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>조건에 맞는 게임이 없습니다.</p>
+  </div>
+  <script>
+    // 장르와 멀티 여부는 여기서 정한다. 목록(이름, 한 줄 소개, 그림)은 홈과 같은 data/content.json에서 온다.
+    // 표에 없는 새 게임은 '기타', 혼자 하기로 나온다.
+    var META = {
+      appleapple:  { genre: '두뇌 게임', multi: '대전 · 협력' },
+      sudoku:      { genre: '두뇌 게임', multi: '친구 대결' },
+      nonogram:    { genre: '두뇌 게임', multi: '친구 대결' },
+      slitherlink: { genre: '두뇌 게임', multi: '친구 대결' },
+      pixelclear:  { genre: '퍼즐' },
+      colorstop:   { genre: '퍼즐' },
+      merge2048:   { genre: '퍼즐' },
+      mergedrop:   { genre: '킬링타임' },
+      gaterun:     { genre: '킬링타임' },
+      digdeep:     { genre: '킬링타임' },
+      solitaire:   { genre: '카드' },
+      sports:      { genre: '스포츠' }
+    };
+    var GENRES = ['두뇌 게임', '퍼즐', '킬링타임', '카드', '스포츠', '기타'];
+    var state = { genre: null, multi: false }, games = [];
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+
+    function render() {
+      var grid = document.getElementById('grid');
+      grid.textContent = '';
+      var shown = games.filter(function (g) { return (!state.genre || g.genre === state.genre) && (!state.multi || g.multi); });
+      shown.forEach(function (g) {
+        var a = el('a', 'card');
+        a.href = g.url;
+        if (g.cover) { var img = el('img'); img.src = g.cover; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
+        var body = el('div', 'body');
+        body.appendChild(el('div', 'name', g.name));
+        body.appendChild(el('div', 'desc', g.description));
+        var tags = el('div', 'tags');
+        tags.appendChild(el('span', 'tag genre', g.genre));
+        tags.appendChild(el('span', g.multi ? 'tag multi' : 'tag', g.multi ? '멀티 · ' + g.multi : '혼자 하기'));
+        body.appendChild(tags);
+        a.appendChild(body);
+        grid.appendChild(a);
+      });
+      document.getElementById('empty').hidden = shown.length > 0;
+      document.querySelectorAll('#filters .chip').forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c.dataset.multi ? state.multi : (c.dataset.genre || null) === state.genre));
+      });
+    }
+
+    function chips() {
+      var box = document.getElementById('filters');
+      var add = function (label, data, cls) {
+        var b = el('button', 'chip' + (cls || ''), label);
+        b.type = 'button';
+        Object.assign(b.dataset, data);
+        b.onclick = function () {
+          if (data.multi) state.multi = !state.multi; else state.genre = data.genre || null;
+          render();
+        };
+        box.appendChild(b);
+      };
+      add('전체', {});
+      GENRES.filter(function (x) { return games.some(function (g) { return g.genre === x; }); }).forEach(function (x) { add(x, { genre: x }); });
+      add('멀티 가능', { multi: '1' }, ' multi');
+    }
+
+    fetch('/data/content.json').then(function (r) { return r.json(); }).then(function (d) {
+      games = (d.projects || []).filter(function (p) { return p.status === 'Live' && (p.tags || []).indexOf('Game') >= 0 && p.url; }).map(function (p) {
+        var id = (p.url.match(/jikeho\.com\/([a-z0-9-]+)\//) || [])[1], m = META[id] || {};
+        return { name: p.name, description: p.description || '', url: p.url, cover: p.cover, genre: m.genre || '기타', multi: m.multi || '' };
+      }).sort(function (a, b) { return GENRES.indexOf(a.genre) - GENRES.indexOf(b.genre); });
+      document.getElementById('count').textContent = games.length + '개';
+      chips();
+      render();
+    }).catch(function () {
+      var e = document.getElementById('empty'); e.textContent = '목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'; e.hidden = false;
+    });
+
+    var toggle = document.getElementById('theme-toggle');
+    var paint = function () { toggle.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '🌙' : '☀️'; };
+    toggle.onclick = function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); paint();
+    };
+    paint();
+  </script>
+</body>
+</html>
