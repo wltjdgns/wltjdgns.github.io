@@ -92,17 +92,6 @@
       "cover": "/assets/notion/45bfb856b5184526.png"
     },
     {
-      "id": "42d9d6f8-00b4-8147-952a-fabe7366584d",
-      "name": "숫자 게이트 달리기",
-      "description": "게이트를 골라 무리를 불리는 3D 달리기. 한 판씩 깨고 업그레이드, 중간 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
-      "url": "https://jikeho.com/gaterun/",
-      "cover": "/assets/notion/96150ca1c34e13f2.png"
-    },
-    {
       "id": "42d9d6f8-00b4-8198-a2e8-ee7f0c8539ee",
       "name": "스도쿠",
       "description": "중간 광고 없는 스도쿠. 혼자 풀거나 친구와 같은 퍼즐로 겨루기.",
@@ -151,5 +140,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T17:15:24.422Z"
+  "updatedAt": "2026-12-06T17:32:38.024Z"
 }
