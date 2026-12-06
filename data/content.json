@@ -116,7 +116,7 @@
     {
       "id": "42d9d6f8-00b4-819d-b32a-d3dbb321719e",
       "name": "노노그램",
-      "description": "숫자 단서로 ���을 칠하는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "description": "숫자 단서로 칸을 칠하는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
       "status": "Live",
       "tags": [
         "Game"
@@ -151,5 +151,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T17:13:27.650Z"
+  "updatedAt": "2026-12-06T17:15:24.422Z"
 }
