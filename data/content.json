@@ -17,28 +17,6 @@
   ],
   "projects": [
     {
-      "id": "42e9d6f8-00b4-810b-aa10-c626dcffa122",
-      "name": "언덕 수레 달리기",
-      "description": "마법 수레로 울퉁불퉁한 언덕을 달리는 픽셀 물리 게임. 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
-      "url": "https://jikeho.com/hillride/",
-      "cover": "/assets/notion/823b816f869163c2.png"
-    },
-    {
-      "id": "42e9d6f8-00b4-81ee-bc4f-f1cb7e57f247",
-      "name": "구슬 길 만들기",
-      "description": "길 조각을 놓고 돌려 구슬을 컵까지 보내는 퍼즐 120판. 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
-      "url": "https://jikeho.com/marblerun/",
-      "cover": "/assets/notion/694882db9b1a87f6.png"
-    },
-    {
       "id": "42d9d6f8-00b4-8186-ba1b-f5f6d42d0e32",
       "name": "마법 학교 운동회",
       "description": "미니골프·승부차기·농구 슛·야구 타격 네 종목. 광고 없음.",
@@ -195,5 +173,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T14:51:09.960Z"
+  "updatedAt": "2026-12-06T15:29:35.128Z"
 }
