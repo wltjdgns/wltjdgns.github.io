@@ -17,6 +17,17 @@
   ],
   "projects": [
     {
+      "id": "42e9d6f8-00b4-810b-aa10-c626dcffa122",
+      "name": "언덕 수레 달리기",
+      "description": "마법 수레로 울퉁불퉁한 언덕을 달리는 픽셀 물리 게임. 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/hillride/",
+      "cover": "/assets/notion/823b816f869163c2.png"
+    },
+    {
       "id": "42e9d6f8-00b4-81ee-bc4f-f1cb7e57f247",
       "name": "구슬 길 만들기",
       "description": "길 조각을 놓고 돌려 구슬을 컵까지 보내는 퍼즐 120판. 광고 없음.",
@@ -160,7 +171,7 @@
     {
       "id": "3669d6f8-00b4-8014-a0b1-f8bc3adfbc2c",
       "name": "사과사과게임",
-      "description": "합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, ��전, 협력 모드.",
+      "description": "합이 10이 되도록 숫자 사과를 묶어 지우는 퍼즐. 혼자, 대전, 협력 모드.",
       "status": "Live",
       "tags": [
         "Game",
@@ -184,5 +195,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T06:05:28.919Z"
+  "updatedAt": "2026-12-06T06:23:25.111Z"
 }
