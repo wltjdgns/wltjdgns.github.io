@@ -50,17 +50,6 @@
       "cover": "/assets/notion/c477f1e0130e8720.png"
     },
     {
-      "id": "42d9d6f8-00b4-816f-b831-f748662152ac",
-      "name": "숫자 합치기",
-      "description": "같은 숫자를 밀어 합치는 퍼즐. 4×4부터 6×6까지, 중간 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
-      "url": "https://jikeho.com/merge2048/",
-      "cover": "/assets/notion/5bb77572bc6a3df4.png"
-    },
-    {
       "id": "42d9d6f8-00b4-8177-9254-d46299397f46",
       "name": "행성 합치기",
       "description": "떨어뜨려 같은 천체끼리 합치는 물리 퍼즐. 중간 광고 없음.",
@@ -104,7 +93,7 @@
     },
     {
       "id": "42d9d6f8-00b4-8147-952a-fabe7366584d",
-      "name": "숫자 게이트 달리���",
+      "name": "숫자 게이트 달리기",
       "description": "게이트를 골라 무리를 불리는 3D 달리기. 한 판씩 깨고 업그레이드, 중간 광고 없음.",
       "status": "Live",
       "tags": [
@@ -116,7 +105,7 @@
     {
       "id": "42d9d6f8-00b4-8198-a2e8-ee7f0c8539ee",
       "name": "스도쿠",
-      "description": "중간 광고 없는 스��쿠. 혼자 풀거나 친구와 같은 퍼즐로 겨루기.",
+      "description": "중간 광고 없는 스도쿠. 혼자 풀거나 친구와 같은 퍼즐로 겨루기.",
       "status": "Live",
       "tags": [
         "Game"
@@ -127,7 +116,7 @@
     {
       "id": "42d9d6f8-00b4-819d-b32a-d3dbb321719e",
       "name": "노노그램",
-      "description": "숫자 단서로 칸을 칠하는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "description": "숫자 단서로 ���을 칠하는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
       "status": "Live",
       "tags": [
         "Game"
@@ -145,7 +134,7 @@
         "VC"
       ],
       "url": "https://jikeho.com/appleapple/",
-      "cover": "/assets/notion/5b1dd75afba107ba.jpg"
+      "cover": "/assets/notion/a62feafcb4f4b133.png"
     }
   ],
   "bio": {
@@ -162,5 +151,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T17:08:06.676Z"
+  "updatedAt": "2026-12-06T17:11:53.751Z"
 }
