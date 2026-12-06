@@ -17,6 +17,39 @@
   ],
   "projects": [
     {
+      "id": "42e9d6f8-00b4-81bb-8a3c-e6876bcd665a",
+      "name": "가쿠로",
+      "description": "줄마다 합이 맞게 숫자를 채우는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/kakuro/",
+      "cover": "/assets/notion/51d9be3304e8bc59.png"
+    },
+    {
+      "id": "42e9d6f8-00b4-81e4-97cb-ee659c3a2338",
+      "name": "숫자 잇기",
+      "description": "같은 숫자끼리 선으로 이어 판을 가득 채우는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/numberlink/",
+      "cover": "/assets/notion/1af0590657115d9a.png"
+    },
+    {
+      "id": "42e9d6f8-00b4-8128-b9c1-e0bbf0da1530",
+      "name": "킬러 스도쿠",
+      "description": "묶음의 합까지 맞추는 스도쿠. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/killersudoku/",
+      "cover": "/assets/notion/57b8e44262f4cadb.png"
+    },
+    {
       "id": "42e9d6f8-00b4-8177-bb01-d72ae2f9a732",
       "name": "지뢰찾기",
       "description": "찍을 일 없는 지뢰찾기. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
@@ -162,5 +195,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T18:05:26.193Z"
+  "updatedAt": "2026-12-06T18:49:49.414Z"
 }
