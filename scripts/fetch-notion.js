@@ -30,6 +30,7 @@ function notionRequest(endpoint, method = 'GET', body = null) {
     };
     const req = https.request(options, res => {
       let data = '';
+      res.setEncoding('utf8'); // 조각 경계에서 한글이 깨지지 않게
       res.on('data', chunk => data += chunk);
       res.on('end', () => resolve(JSON.parse(data)));
     });
