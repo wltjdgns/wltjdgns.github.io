@@ -17,6 +17,28 @@
   ],
   "projects": [
     {
+      "id": "42e9d6f8-00b4-8177-bb01-d72ae2f9a732",
+      "name": "지뢰찾기",
+      "description": "찍을 일 없는 지뢰찾기. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/minesweeper/",
+      "cover": "/assets/notion/7ea74f1fdb3f7081.png"
+    },
+    {
+      "id": "42e9d6f8-00b4-81d4-9aab-e2c1094652da",
+      "name": "다리 놓기",
+      "description": "숫자 섬들을 다리로 이어 하나로 만드는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/hashi/",
+      "cover": "/assets/notion/fddb76bf9b7681f2.png"
+    },
+    {
       "id": "42d9d6f8-00b4-8186-ba1b-f5f6d42d0e32",
       "name": "마법 학교 운동회",
       "description": "미니골프·승부차기·농구 슛·야구 타격 네 종목. 중간 광고 없음.",
@@ -140,5 +162,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-06T17:32:38.024Z"
+  "updatedAt": "2026-12-06T18:05:26.193Z"
 }
