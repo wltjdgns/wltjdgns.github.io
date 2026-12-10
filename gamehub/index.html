@@ -72,13 +72,16 @@
       kakuro:      { genre: '두뇌 게임', multi: '친구 대결' },
       killersudoku:{ genre: '두뇌 게임', multi: '친구 대결' },
       numberlink:  { genre: '두뇌 게임', multi: '친구 대결' },
+      numbaseball: { genre: '두뇌 게임', multi: '친구 대결 · 2~4명' },
+      secretbid:   { genre: '심리전', multi: '친구 대결 · 2~6명' },
+      targetnumber:{ genre: '두뇌 게임', multi: '친구 대결 · 2~6명' },
       colorstop:   { genre: '퍼즐' },
       mergedrop:   { genre: '킬링타임' },
       digdeep:     { genre: '킬링타임' },
       solitaire:   { genre: '카드' },
       sports:      { genre: '스포츠' }
     };
-    var GENRES = ['두뇌 게임', '퍼즐', '킬링타임', '카드', '스포츠', '기타'];
+    var GENRES = ['두뇌 게임', '심리전', '퍼즐', '킬링타임', '카드', '스포츠', '기타'];
     var state = { genre: null, multi: false }, games = [];
     var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
