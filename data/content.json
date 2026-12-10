@@ -17,6 +17,39 @@
   ],
   "projects": [
     {
+      "id": "4329d6f8-00b4-814c-8900-c31d7dd5ecea",
+      "name": "숫자야구 대결",
+      "description": "숨긴 숫자를 먼저 맞히면 이겨요. 친구 2~4명 또는 컴퓨터와",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/numbaseball/",
+      "cover": "/assets/notion/a0ad81310d5895cc.png"
+    },
+    {
+      "id": "4329d6f8-00b4-81ac-a126-f9011d05b4f9",
+      "name": "목표 숫자 만들기",
+      "description": "숫자 타일을 사칙연산으로 합쳐 목표를 만들어요. 혼자 또는 친구와",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/targetnumber/",
+      "cover": "/assets/notion/e931f77aa8436fcf.png"
+    },
+    {
+      "id": "4329d6f8-00b4-81af-aabc-ff4b7ae83be2",
+      "name": "비밀 입찰",
+      "description": "몰래 칩을 걸고 한꺼번에 펼쳐요. 겹치면 지워지는 눈치 게임",
+      "status": "Live",
+      "tags": [
+        "Game"
+      ],
+      "url": "https://jikeho.com/secretbid/",
+      "cover": "/assets/notion/058d4a521ae00deb.png"
+    },
+    {
       "id": "42e9d6f8-00b4-81bb-8a3c-e6876bcd665a",
       "name": "가쿠로",
       "description": "줄마다 합이 맞게 숫자를 채우는 퍼즐. 혼자 풀거나 친구와 겨루기, 중간 광고 없음.",
@@ -195,5 +228,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-10T07:13:23.680Z"
+  "updatedAt": "2026-12-10T13:44:09.409Z"
 }
