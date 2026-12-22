@@ -117,14 +117,14 @@
     },
     {
       "id": "42d9d6f8-00b4-8128-84be-dfb92410c2e0",
-      "name": "광부 시뮬레이터",
-      "description": "등불이 꺼지기 전에 캐고 올라와요. 중간 광고 없음.",
+      "name": "별 캐는 공룡",
+      "description": "보스를 물리치고 별 수정을 찾아요. 중간 광고 없음.",
       "status": "Live",
       "tags": [
         "Game"
       ],
       "url": "https://jikeho.com/digdeep/",
-      "cover": "/assets/notion/1138d8eee89ea6ec.png"
+      "cover": "/assets/notion/3a457e58d7100f83.png"
     },
     {
       "id": "42d9d6f8-00b4-8160-8870-e96cd24375fa",
@@ -228,5 +228,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-22T09:40:32.439Z"
+  "updatedAt": "2026-12-22T11:01:28.298Z"
 }
