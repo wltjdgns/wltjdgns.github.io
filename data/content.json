@@ -127,17 +127,6 @@
       "cover": "/assets/notion/3a457e58d7100f83.png"
     },
     {
-      "id": "42d9d6f8-00b4-8160-8870-e96cd24375fa",
-      "name": "솔리테어",
-      "description": "어느 판이든 끝까지 풀려요. 1장·3장 넘기기, 중간 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
-      "url": "https://jikeho.com/solitaire/",
-      "cover": "/assets/notion/c477f1e0130e8720.png"
-    },
-    {
       "id": "42d9d6f8-00b4-8177-9254-d46299397f46",
       "name": "행성 합치기",
       "description": "떨어뜨리고 합쳐서 태양까지. 중간 광고 없음.",
@@ -156,17 +145,6 @@
       "tags": [],
       "url": "https://jikeho.com/yarnpull/",
       "cover": "/assets/notion/6a8f62e42882314b.png"
-    },
-    {
-      "id": "42d9d6f8-00b4-81b5-ae9f-ef11ace41d36",
-      "name": "등굣길 마차",
-      "description": "같은 색 마차에 학생을 태워 보내요. 한 판씩, 중간 광고 없음.",
-      "status": "Live",
-      "tags": [
-        "Game"
-      ],
-      "url": "https://jikeho.com/colorstop/",
-      "cover": "/assets/notion/f81e9276332836f8.png"
     },
     {
       "id": "42d9d6f8-00b4-810d-ae0c-e4348ecd6a22",
@@ -228,5 +206,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-22T11:01:28.298Z"
+  "updatedAt": "2026-12-22T11:08:52.678Z"
 }
