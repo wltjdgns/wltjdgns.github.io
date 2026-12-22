@@ -106,14 +106,14 @@
     },
     {
       "id": "42d9d6f8-00b4-8186-ba1b-f5f6d42d0e32",
-      "name": "마법 운동회",
-      "description": "골프, 승부차기, 농구, 야구 한 판씩. 중간 광고 없음.",
+      "name": "풀카운트 야구",
+      "description": "직접 치고 던지며 선수를 키워 리그 우승까지. 시뮬·개입·직접 플레이.",
       "status": "Live",
       "tags": [
         "Game"
       ],
       "url": "https://jikeho.com/sports/",
-      "cover": "/assets/notion/214ac406907687b5.png"
+      "cover": "/assets/notion/9fd326173f0e884d.png"
     },
     {
       "id": "42d9d6f8-00b4-8128-84be-dfb92410c2e0",
@@ -206,5 +206,5 @@
       "B.E. EE, Kyungpook National University(2019~2024)"
     ]
   },
-  "updatedAt": "2026-12-22T11:08:52.678Z"
+  "updatedAt": "2026-12-22T12:57:16.145Z"
 }
